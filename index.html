@@ -143,7 +143,9 @@
             font-size: 14px;
             line-height: 1.5;
             margin-bottom: 24px;
-        }.btn {
+        }
+
+        .btn {
             width: 100%;
             background: linear-gradient(135deg, var(--purple), var(--purple2));
             color: white;
@@ -252,7 +254,7 @@
     <!-- Страница товара -->
     <div id="product" class="screen">
         <div class="product-page">
-            <div class="big-img" id="p-emoji">💎  </div>
+            <div class="big-img" id="p-emoji">💎</div>
             <div class="product-title" id="p-name">Название</div>
             <div class="product-price-big" id="p-price">0 ₽</div>
             <div class="desc" id="p-desc"></div>
@@ -265,8 +267,8 @@
     <div id="payment" class="screen">
         <div class="product-page">
             <div class="payment-box">
-                <div style="font-size: 48px; margin-bottom: 12px;" id="pay-emoji">💎  </div>
-        <div style="font-size: 18px; font-weight: 700;" id="pay-name">Товар</div>
+                <div style="font-size: 48px; margin-bottom: 12px;" id="pay-emoji">💎</div>
+                <div style="font-size: 18px; font-weight: 700;" id="pay-name">Товар</div>
                 <div style="font-size: 24px; color: var(--purple); font-weight: 800; margin-top: 8px;" id="pay-price">0 ₽</div>
             </div>
 
@@ -283,7 +285,7 @@
         </div>
         <div class="profile">
             <div class="profile-card">
-                <div style="font-size: 40px; margin-bottom: 8px;">👤  </div>
+                <div style="font-size: 40px; margin-bottom: 8px;">👤</div>
                 <div style="font-weight: 600;">Мои покупки</div>
             </div>
             <div id="orders"></div>
@@ -293,11 +295,11 @@
     <!-- Нижнее меню -->
     <div class="bottom-nav">
         <div class="nav-item active" onclick="showScreen('catalog')">
-            <span>🏠  </span>
+            <span>🏠</span>
             Магазин
         </div>
         <div class="nav-item" onclick="showScreen('profile')">
-            <span>👤  </span>
+            <span>👤</span>
             Профиль
         </div>
     </div>
@@ -311,18 +313,18 @@
 
         const products = [
             // V-Bucks
-            { id: 1, category: 'vbucks', name: '1 000 V-Bucks', price: 649, emoji: '💎  ', desc: 'Пакет 1000 V-Bucks для Fortnite. Подходит для всех платформ.' },
-            { id: 2, category: 'vbucks', name: '2 800 V-Bucks', price: 1599, emoji: '💎  ', desc: 'Пакет 2800 V-Bucks для Fortnite. Выгоднее обычного.' },
-            { id: 3, category: 'vbucks', name: '5 000 V-Bucks', price: 2599, emoji: '💎  ', desc: 'Пакет 5000 V-Bucks. Один из самых популярных.' },
-            { id: 4, category: 'vbucks', name: '13 500 V-Bucks', price: 6199, emoji: '💎  ', desc: 'Большой пакет 13500 V-Bucks со скидкой.' },
+            { id: 1, category: 'vbucks', name: '1 000 V-Bucks', price: 649, emoji: '💎', desc: 'Пакет 1000 V-Bucks для Fortnite. Подходит для всех платформ.' },
+            { id: 2, category: 'vbucks', name: '2 800 V-Bucks', price: 1599, emoji: '💎', desc: 'Пакет 2800 V-Bucks для Fortnite. Выгоднее обычного.' },
+            { id: 3, category: 'vbucks', name: '5 000 V-Bucks', price: 2599, emoji: '💎', desc: 'Пакет 5000 V-Bucks. Один из самых популярных.' },
+            { id: 4, category: 'vbucks', name: '13 500 V-Bucks', price: 6199, emoji: '💎', desc: 'Большой пакет 13500 V-Bucks со скидкой.' },
             
             // Crew
-            { id: 5, category: 'crew', name: 'Fortnite Crew (1 месяц)', price: 899, emoji: '🛡️  ', desc: 'Подписка Fortnite Crew на 1 месяц. Включает Battle Pass, V-Bucks и эксклюзивные награды.' },
-            { id: 6, category: 'crew', name: 'Fortnite Crew (Турция)', price: 449, emoji: '🛡️  ', desc: 'Fortnite Crew через турецкий регион. Дешевле.' },
+            { id: 5, category: 'crew', name: 'Fortnite Crew (1 месяц)', price: 899, emoji: '🛡️', desc: 'Подписка Fortnite Crew на 1 месяц. Включает Battle Pass, V-Bucks и эксклюзивные награды.' },
+            { id: 6, category: 'crew', name: 'Fortnite Crew (Турция)', price: 449, emoji: '🛡️', desc: 'Fortnite Crew через турецкий регион. Дешевле.' },
 
             // Battle Pass
-            { id: 7, category: 'pass', name: 'Боевой пропуск', price: 1099, emoji: '🎫  ', desc: 'Текущий боевой пропуск Fortnite. Открывает все награды сезона.' },
-            { id: 8, category: 'pass', name: 'Боевой пропуск + 25 уровней', price: 1899, emoji: '🎫  ', desc: 'Боевой пропуск сразу с 25 уровнями.' },
+            { id: 7, category: 'pass', name: 'Боевой пропуск', price: 1099, emoji: '🎫', desc: 'Текущий боевой пропуск Fortnite. Открывает все награды сезона.' },
+            { id: 8, category: 'pass', name: 'Боевой пропуск + 25 уровней', price: 1899, emoji: '🎫', desc: 'Боевой пропуск сразу с 25 уровнями.' },
         ];
 
         let currentProduct = null;
@@ -377,11 +379,11 @@
 
             btn.disabled = true;
             btn.textContent = 'Обработка...';
-            status.textContent = '⏳   Ожидание подтверждения оплаты...';
+            status.textContent = '⏳ Ожидание подтверждения оплаты...';
             status.className = 'status loading';
 
             setTimeout(() => {
-                status.textContent = '✅   Оплачено!';
+                status.textContent = '✅ Оплачено!';
                 status.className = 'status success';
                 btn.textContent = 'Оплачено';
 
@@ -447,4 +449,3 @@
     </script>
 </body>
 </html>
-22:56
