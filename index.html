@@ -15,6 +15,7 @@
             --text2: #c4b5fd;
             --success: #4ade80;
             --border: #2e1065;
+            --gold: #fbbf24;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
@@ -30,7 +31,7 @@
             overflow-x: hidden;
         }
 
-        /* Декоративный снег: слой не перехватывает нажатия */
+        /* Декоративный снег */
         #snow {
             position: fixed;
             inset: 0;
@@ -152,6 +153,12 @@
         .product[data-category="pass"] .product-img {
             background: linear-gradient(135deg, #111827, #1d4ed8 55%, #7c3aed);
         }
+        .product[data-category="item"] .product-img {
+            background: linear-gradient(135deg, #1a1a2e, #16213e 55%, #0f3460);
+        }
+        .product[data-category="gift"] .product-img {
+            background: linear-gradient(135deg, #2d1b4e, #7e22ce 55%, #fbbf24);
+        }
 
         .product-info {
             padding: 12px;
@@ -167,6 +174,12 @@
             color: var(--purple);
             font-size: 16px;
             font-weight: 700;
+        }
+        .product-price-vbucks {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 2px;
         }
 
         /* Screens */
@@ -200,12 +213,45 @@
             font-weight: 700;
             margin-bottom: 8px;
         }
-        .product-price-big {
-            font-size: 26px;
+        
+        .price-options {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .price-row:last-child {
+            margin-bottom: 0;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border);
+        }
+        .price-label {
+            font-size: 14px;
+            color: var(--text2);
+        }
+        .price-value-rub {
+            font-size: 18px;
             color: var(--purple);
             font-weight: 800;
-            margin-bottom: 16px;
         }
+        .price-value-coins {
+            font-size: 18px;
+            color: var(--gold);
+            font-weight: 800;
+        }
+        .bonus-badge {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
         .desc {
             color: var(--text2);
             font-size: 14px;
@@ -223,15 +269,24 @@
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
+            margin-bottom: 10px;
+            transition: opacity 0.2s, background 0.3s;
         }
         .btn:disabled {
-            opacity: 0.6;
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #333;
+            color: #888;
         }
         .btn-outline {
             background: transparent;
             border: 1px solid var(--border);
             color: var(--text2);
             margin-top: 12px;
+        }
+        .btn-outline:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         /* Payment */
@@ -243,19 +298,151 @@
             border: 1px solid var(--border);
             margin-bottom: 20px;
         }
+
+        .payment-toggle-container {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 4px;
+            display: flex;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+        .toggle-option {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text2);
+            cursor: pointer;
+            z-index: 2;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .toggle-option.active {
+            color: #fff;
+        }
+        .toggle-slider {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            height: calc(100% - 8px);
+            background: linear-gradient(135deg, var(--purple), var(--purple2));
+            border-radius: 10px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .toggle-slider.coins {
+            transform: translateX(100%);
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .input-label {
+            display: block;
+            font-size: 14px;
+            color: var(--text2);
+            margin-bottom: 8px;
+            padding-left: 4px;
+        }
+        .nickname-input {
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: var(--text);
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .nickname-input:focus {
+            border-color: var(--purple);
+        }
+        .nickname-input::placeholder {
+            color: #555;
+        }
+
         .status {
             margin-top: 20px;
             font-size: 18px;
             font-weight: 600;
             min-height: 28px;
+            text-align: center;
         }
         .status.loading { color: var(--text2); }
         .status.success { color: var(--success); font-size: 20px; }
+        .status.error { color: #ef4444; }
 
         /* Profile */
         .profile {
             padding: 16px;
         }
+        
+        .balance-card {
+            background: linear-gradient(135deg, #1e1035, #2e1065);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--purple2);
+            position: relative;
+            overflow: hidden;
+        }
+        .balance-card::before {
+            content: "W";
+            position: absolute;
+            right: -10px;
+            top: -20px;
+            font-size: 100px;
+            font-weight: 900;
+            color: rgba(255,255,255,0.03);
+            font-style: italic;
+        }
+        .balance-label {
+            font-size: 12px;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .balance-amount {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--gold);
+            text-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+        }
+        .balance-sub {
+            font-size: 12px;
+            color: var(--text2);
+            margin-top: 8px;
+        }
+
+        .daily-bonus-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 12px;
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            color: #000;
+            transition: 0.2s;
+        }
+        .daily-bonus-btn:disabled {
+            background: var(--card);
+            color: var(--text2);
+            border: 1px solid var(--border);
+            cursor: not-allowed;
+        }
+
         .profile-card {
             background: var(--card);
             border-radius: 16px;
@@ -304,7 +491,8 @@
 </head>
 <body>
     <div id="snow" aria-hidden="true"></div>
-    <!-- Каталог -->
+    
+    <!-- Главный экран (Магазин) -->
     <div id="catalog" class="screen active">
         <div class="header">
             <h1>Fortnite Shop</h1>
@@ -320,15 +508,51 @@
         <div class="products" id="products"></div>
     </div>
 
+    <!-- Экран "Любой предмет" (Каталог скинов, эмоций, кирок) -->
+    <div id="itemCatalog" class="screen">
+        <div class="header">
+            <h1>Любой предмет</h1>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="filterItemCatalog('all', this)">Все</div>
+            <div class="tab" onclick="filterItemCatalog('skin', this)">Скины</div>
+            <div class="tab" onclick="filterItemCatalog('emote', this)">Эмоции</div>
+            <div class="tab" onclick="filterItemCatalog('pickaxe', this)">Кирки</div>
+            <div class="tab" onclick="filterItemCatalog('gift', this)">🎁 Подарки</div>
+        </div>
+
+        <div class="products" id="item-products"></div>
+        
+        <div style="padding: 0 16px 20px;">
+             <button class="btn btn-outline" onclick="showScreen('catalog')">← В главное меню</button>
+        </div>
+    </div>
+
     <!-- Страница товара -->
     <div id="product" class="screen">
         <div class="product-page">
             <div class="big-img" id="p-emoji">💎</div>
             <div class="product-title" id="p-name">Название</div>
-            <div class="product-price-big" id="p-price">0 ₽</div>
+            
+            <div class="price-options">
+                <div class="price-row">
+                    <span class="price-label">Оплата рублями</span>
+                    <span class="price-value-rub" id="p-price-rub">0 ₽</span>
+                </div>
+                <div class="price-row">
+                    <span class="price-label">Оплата бонусами</span>
+                    <span class="price-value-coins" id="p-price-coins">0 W-Coins</span>
+                </div>
+                <div class="price-row" style="padding-top: 12px; border-top: 1px solid var(--border);">
+                    <span class="price-label" style="color: var(--text); font-weight: 600;">За покупку получишь</span>
+                    <span class="bonus-badge" id="p-bonus-coins">+0 W-Coins</span>
+                </div>
+            </div>
+
             <div class="desc" id="p-desc"></div>
             <button class="btn" onclick="goToPayment()">Купить</button>
-            <button class="btn btn-outline" onclick="showScreen('catalog')">← Назад</button>
+            <button class="btn btn-outline" onclick="goBackFromProduct()">← Назад</button>
         </div>
     </div>
 
@@ -338,10 +562,22 @@
             <div class="payment-box">
                 <div style="font-size: 48px; margin-bottom: 12px;" id="pay-emoji">💎</div>
                 <div style="font-size: 18px; font-weight: 700;" id="pay-name">Товар</div>
-                <div style="font-size: 24px; color: var(--purple); font-weight: 800; margin-top: 8px;" id="pay-price">0 ₽</div>
+                <div style="font-size: 24px; color: var(--purple); font-weight: 800; margin-top: 8px; transition: color 0.3s;" id="pay-price">0 ₽</div>
             </div>
 
-            <button class="btn" id="payBtn" onclick="startPay()">Оплатить</button>
+            <div class="payment-toggle-container" id="payment-toggle">
+                <div class="toggle-slider" id="toggle-slider"></div>
+                <div class="toggle-option active" onclick="selectPaymentMethod('rub')">Рубли</div>
+                <div class="toggle-option" onclick="selectPaymentMethod('coins')">W-Coins</div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Ваш ник в Fortnite (для отправки)</label>
+                <input type="text" class="nickname-input" id="nickname-input" placeholder="Например: Ninja" oninput="validateNickname()">
+            </div>
+
+            <button class="btn" id="payBtn" onclick="startPay()" disabled>Оплатить</button>
+
             <div class="status" id="status"></div>
             <button class="btn btn-outline" onclick="showScreen('product')">← Назад</button>
         </div>
@@ -353,10 +589,26 @@
             <h1>Профиль</h1>
         </div>
         <div class="profile">
-            <div class="profile-card">
-                <div style="font-size: 40px; margin-bottom: 8px;">👤</div>
-                <div style="font-weight: 600;">Мои покупки</div>
+            
+            <!-- Блок с информацией о пользователе Telegram -->
+            <div class="profile-card" style="display: flex; align-items: center; gap: 16px; text-align: left; padding: 16px;">
+                <div id="tg-avatar" style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--purple2)); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; color: #fff;">
+                    👤
+                </div>
+                <div>
+                    <div style="font-weight: 700; font-size: 18px;" id="tg-name">Гость</div>
+                    <div style="font-size: 14px; color: var(--text2);" id="tg-username">@username</div>
+                </div>
             </div>
+
+            <div class="balance-card">
+                <div class="balance-label">Мой баланс</div>
+                <div class="balance-amount" id="user-balance">0 W-Coins</div>
+                <div class="balance-sub">Бонусный баланс пользователя</div>
+                <button class="daily-bonus-btn" id="dailyBonusBtn" onclick="claimDailyBonus()">Забрать бонус (+75 W-Coins)</button>
+            </div>
+
+            <div style="font-weight: 600; margin-bottom: 12px; padding-left: 4px;">История покупок</div>
             <div id="orders"></div>
         </div>
     </div>
@@ -366,6 +618,10 @@
         <div class="nav-item active" onclick="showScreen('catalog')">
             <span>🏠</span>
             Магазин
+        </div>
+        <div class="nav-item" onclick="showScreen('itemCatalog')">
+            <span>🛒</span>
+            Любой предмет
         </div>
         <div class="nav-item" onclick="showScreen('profile')">
             <span>👤</span>
@@ -380,36 +636,142 @@
         tg.setHeaderColor('#0b0812');
         tg.setBackgroundColor('#0b0812');
 
-        const products = [
-            // V-Bucks
-            { id: 1, category: 'vbucks', name: '1 000 V-Bucks', price: 649, emoji: '💎', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Пакет 1000 V-Bucks для Fortnite. Подходит для всех платформ.' },
-            { id: 2, category: 'vbucks', name: '2 800 V-Bucks', price: 1599, emoji: '💎', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Пакет 2800 V-Bucks для Fortnite. Выгоднее обычного.' },
-            { id: 3, category: 'vbucks', name: '5 000 V-Bucks', price: 2599, emoji: '💎', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Пакет 5000 V-Bucks. Один из самых популярных.' },
-            { id: 4, category: 'vbucks', name: '13 500 V-Bucks', price: 6199, emoji: '💎', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Большой пакет 13500 V-Bucks со скидкой.' },
+        // --- ИНИЦИАЛИЗАЦИЯ ПРОФИЛЯ TELEGRAM ---
+        function initTelegramProfile() {
+            const user = tg.initDataUnsafe?.user;
             
-            // Crew
-            { id: 5, category: 'crew', name: 'Fortnite Crew (1 месяц)', price: 899, emoji: '🛡️', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmx8250vn018t06n75yc9p8a8', desc: 'Подписка Fortnite Crew на 1 месяц. Включает Battle Pass, V-Bucks и эксклюзивные награды.' },
-            { id: 6, category: 'crew', name: 'Fortnite Crew (Турция)', price: 449, emoji: '🛡️', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmx8250vn018t06n75yc9p8a8', desc: 'Fortnite Crew через турецкий регион. Дешевле.' },
+            if (user) {
+                const nameEl = document.getElementById('tg-name');
+                const usernameEl = document.getElementById('tg-username');
+                const avatarEl = document.getElementById('tg-avatar');
 
-            // Battle Pass
-            { id: 7, category: 'pass', name: 'Боевой пропуск', price: 1099, emoji: '🎫', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/output=format:webp/cmx82gr1b054n08o4pn9m31im', desc: 'Текущий боевой пропуск Fortnite. Открывает все награды сезона.' },
-            { id: 8, category: 'pass', name: 'Боевой пропуск + 25 уровней', price: 1899, emoji: '🎫', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/output=format:webp/cmx82gr1b054n08o4pn9m31im', desc: 'Боевой пропуск сразу с 25 уровнями.' },
+                // Формируем имя
+                const firstName = user.first_name || '';
+                const lastName = user.last_name || '';
+                const fullName = `${firstName} ${lastName}`.trim() || 'Пользователь';
+                
+                nameEl.textContent = fullName;
+                
+                // Username
+                if (user.username) {
+                    usernameEl.textContent = '@' + user.username;
+                } else {
+                    usernameEl.textContent = 'ID: ' + user.id;
+                }
+
+                // Аватарка (если есть фото, иначе инициалы)
+                if (user.photo_url) {
+                    avatarEl.innerHTML = `<img src="${user.photo_url}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">`;
+                } else {
+                    // Берем первую букву имени
+                    const initial = firstName.charAt(0).toUpperCase() || '?';
+                    avatarEl.textContent = initial;
+                }
+            }
+        }
+
+        // Курс: 1 В-бакс = 0.55 рубля
+        const baseProducts = [
+            { id: 1, category: 'vbucks', name: '1 000 V-Bucks', price: 649, priceCoins: 750, bonusCoins: 50, emoji: '💎', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Пакет 1000 V-Bucks.' },
+            { id: 2, category: 'vbucks', name: '2 800 V-Bucks', price: 1599, priceCoins: 1850, bonusCoins: 120, emoji: '💎', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Пакет 2800 V-Bucks.' },
+            { id: 3, category: 'vbucks', name: '5 000 V-Bucks', price: 2599, priceCoins: 3000, bonusCoins: 200, emoji: '💎', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Пакет 5000 V-Bucks.' },
+            { id: 4, category: 'vbucks', name: '13 500 V-Bucks', price: 6199, priceCoins: 7100, bonusCoins: 500, emoji: '💎', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Большой пакет 13500 V-Bucks.' },
+            
+            { id: 5, category: 'crew', name: 'Fortnite Crew (1 месяц)', price: 899, priceCoins: 1050, bonusCoins: 70, emoji: '🛡️', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmx8250vn018t06n75yc9p8a8', desc: 'Подписка Fortnite Crew.' },
+            { id: 6, category: 'crew', name: 'Fortnite Crew (Турция)', price: 449, priceCoins: 550, bonusCoins: 35, emoji: '🛡️', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmx8250vn018t06n75yc9p8a8', desc: 'Fortnite Crew через турецкий регион.' },
+
+            { id: 7, category: 'pass', name: 'Боевой пропуск', price: 1099, priceCoins: 1250, bonusCoins: 85, emoji: '🎫', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/output=format:webp/cmx82gr1b054n08o4pn9m31im', desc: 'Текущий боевой пропуск.' },
+            { id: 8, category: 'pass', name: 'Боевой пропуск + 25 уровней', price: 1899, priceCoins: 2150, bonusCoins: 150, emoji: '🎫', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/output=format:webp/cmx82gr1b054n08o4pn9m31im', desc: 'Боевой пропуск с 25 уровнями.' },
+        ];
+
+        const itemCatalogData = [
+            { id: 101, category: 'skin', type: 'Скин', name: 'Скин (Редкий)', priceCoins: 1200, bonusCoins: 60, emoji: '🦸', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Скин редкой редкости.' },
+            { id: 102, category: 'skin', type: 'Скин', name: 'Скин (Эпический)', priceCoins: 1500, bonusCoins: 75, emoji: '🦸', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Скин эпической редкости.' },
+            { id: 103, category: 'skin', type: 'Скин', name: 'Скин (Легендарный)', priceCoins: 2000, bonusCoins: 100, emoji: '🦸', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Скин легендарной редкости.' },
+            { id: 201, category: 'emote', type: 'Эмоция', name: 'Эмоция (Танец)', priceCoins: 500, bonusCoins: 25, emoji: '🕺', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Эмоция танец.' },
+            { id: 202, category: 'emote', type: 'Эмоция', name: 'Эмоция (Редкая)', priceCoins: 800, bonusCoins: 40, emoji: '🕺', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Редкая эмоция.' },
+            { id: 301, category: 'pickaxe', type: 'Кирка', name: 'Кирка', priceCoins: 800, bonusCoins: 40, emoji: '⛏️', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Кирка.' },
+            { id: 302, category: 'pickaxe', type: 'Кирка', name: 'Кирка (Легендарная)', priceCoins: 1200, bonusCoins: 60, emoji: '⛏️', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Легендарная кирка.' },
+            { id: 401, category: 'gift', type: 'Подарок', name: 'Подарок (Скин)', priceCoins: 1200, bonusCoins: 60, emoji: '🎁', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Отправка скина в подарок.' },
+            { id: 402, category: 'gift', type: 'Подарок', name: 'Подарок (Эмоция)', priceCoins: 500, bonusCoins: 25, emoji: '🎁', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Отправка эмоции в подарок.' },
+        ];
+
+        function calculateRubPrice(priceCoins) {
+            return Math.round(priceCoins * 0.55);
+        }
+
+        const allProducts = [
+            ...baseProducts,
+            ...itemCatalogData.map(item => ({
+                ...item,
+                price: calculateRubPrice(item.priceCoins)
+            }))
         ];
 
         let currentProduct = null;
         let currentFilter = 'all';
+        let currentItemFilter = 'all';
+        let userBalance = parseInt(localStorage.getItem('wcoins') || '0');
+        let selectedMethod = 'rub';
+        let lastBonusClaim = parseInt(localStorage.getItem('lastBonusClaim') || '0');
+
+        function updateBalanceUI() {
+            document.getElementById('user-balance').textContent = userBalance.toLocaleString('ru-RU') + ' W-Coins';
+            localStorage.setItem('wcoins', userBalance);
+            checkDailyBonusStatus();
+        }
+
+        function checkDailyBonusStatus() {
+            const btn = document.getElementById('dailyBonusBtn');
+            const now = Date.now();
+            const cooldown = 24 * 60 * 60 * 1000;
+            const timePassed = now - lastBonusClaim;
+
+            if (timePassed >= cooldown) {
+                btn.disabled = false;
+                btn.textContent = 'Забрать бонус (+75 W-Coins)';
+                btn.style.background = 'linear-gradient(135deg, #fbbf24, #d97706)';
+                btn.style.color = '#000';
+            } else {
+                const remaining = cooldown - timePassed;
+                const hours = Math.floor(remaining / (1000 * 60 * 60));
+                const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+                btn.disabled = true;
+                btn.textContent = `Бонус через ${hours}ч ${minutes}м`;
+                btn.style.background = 'var(--card)';
+                btn.style.color = 'var(--text2)';
+            }
+        }
+
+        function claimDailyBonus() {
+            const now = Date.now();
+            const cooldown = 24 * 60 * 60 * 1000;
+            if (now - lastBonusClaim < cooldown) return;
+            userBalance += 75;
+            lastBonusClaim = now;
+            localStorage.setItem('lastBonusClaim', lastBonusClaim);
+            updateBalanceUI();
+            tg.showAlert("Бонус получен! +75 W-Coins");
+        }
 
         function filterProducts(cat, tab) {
             currentFilter = cat;
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('#catalog .tab').forEach(t => t.classList.remove('active'));
             if (tab) tab.classList.add('active');
             renderProducts();
         }
 
+        function filterItemCatalog(cat, tab) {
+            currentItemFilter = cat;
+            document.querySelectorAll('#itemCatalog .tab').forEach(t => t.classList.remove('active'));
+            if (tab) tab.classList.add('active');
+            renderItemProducts();
+        }
+
         function renderProducts() {
             const list = currentFilter === 'all' 
-                ? products 
-                : products.filter(p => p.category === currentFilter);
+                ? baseProducts 
+                : baseProducts.filter(p => p.category === currentFilter);
 
             document.getElementById('products').innerHTML = list.map(p => `
                 <div class="product" data-category="${p.category}" onclick="openProduct(${p.id})">
@@ -426,16 +788,55 @@
             `).join('');
         }
 
+        function renderItemProducts() {
+            let list = currentItemFilter === 'all' 
+                ? itemCatalogData 
+                : itemCatalogData.filter(p => p.category === currentItemFilter);
+
+            document.getElementById('item-products').innerHTML = list.map(p => {
+                const rubPrice = calculateRubPrice(p.priceCoins);
+                return `
+                <div class="product" data-category="${p.category}" onclick="openProduct(${p.id})">
+                    <div class="product-img">
+                        ${p.image
+                            ? `<img src="${p.image}" alt="" loading="lazy" onerror="this.remove(); this.parentElement.insertAdjacentHTML('beforeend','<span class=\\'fallback-emoji\\'>${p.emoji}</span>')">`
+                            : `<span class="fallback-emoji">${p.emoji}</span>`}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${p.name}</div>
+                        <div class="product-price">${rubPrice} ₽</div>
+                        <div class="product-price-vbucks">${p.priceCoins} V-Bucks</div>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
         function openProduct(id) {
-            currentProduct = products.find(p => p.id === id);
+            currentProduct = allProducts.find(p => p.id === id);
             const detailImage = document.getElementById('p-emoji');
             detailImage.innerHTML = currentProduct.image
                 ? `<img src="${currentProduct.image}" alt="${currentProduct.name}" onerror="this.remove(); this.parentElement.innerHTML='<span class=\\'fallback-emoji\\'>${currentProduct.emoji}</span>'">`
                 : `<span class="fallback-emoji">${currentProduct.emoji}</span>`;
+            
             document.getElementById('p-name').textContent = currentProduct.name;
-            document.getElementById('p-price').textContent = currentProduct.price + ' ₽';
+            document.getElementById('p-price-rub').textContent = currentProduct.price + ' ₽';
+            document.getElementById('p-price-coins').textContent = currentProduct.priceCoins + ' W-Coins';
+            document.getElementById('p-bonus-coins').textContent = '+' + currentProduct.bonusCoins + ' W-Coins';
             document.getElementById('p-desc').textContent = currentProduct.desc;
-            showScreen('product');
+            
+            if (id > 100) {
+                showScreen('product', 'itemCatalog');
+            } else {
+                showScreen('product', 'catalog');
+            }
+        }
+
+        function goBackFromProduct() {
+            if (currentProduct.id > 100) {
+                showScreen('itemCatalog');
+            } else {
+                showScreen('catalog');
+            }
         }
 
         function goToPayment() {
@@ -444,47 +845,139 @@
                 ? `<img src="${currentProduct.image}" alt="" style="width:100px;height:80px;object-fit:contain" onerror="this.remove(); this.parentElement.textContent='${currentProduct.emoji}'">`
                 : currentProduct.emoji;
             document.getElementById('pay-name').textContent = currentProduct.name;
-            document.getElementById('pay-price').textContent = currentProduct.price + ' ₽';
+            
+            selectedMethod = 'rub';
+            updatePaymentUI();
+            
             document.getElementById('status').textContent = '';
             document.getElementById('status').className = 'status';
-            document.getElementById('payBtn').disabled = false;
-            document.getElementById('payBtn').textContent = 'Оплатить';
+            document.getElementById('nickname-input').value = '';
+            
             showScreen('payment');
         }
 
-        function startPay() {
-            const btn = document.getElementById('payBtn');
-            const status = document.getElementById('status');
-
-            btn.disabled = true;
-            btn.textContent = 'Обработка...';
-            status.textContent = '⏳ Ожидание подтверждения оплаты...';
-            status.className = 'status loading';
-
-            setTimeout(() => {
-                status.textContent = '✅ Оплачено!';
-                status.className = 'status success';
-                btn.textContent = 'Оплачено';
-
-                // Сохраняем покупку
-                saveOrder(currentProduct);
-
-                // Можно отправить данные боту
-                tg.sendData(JSON.stringify({
-                    action: 'paid',
-                    product: currentProduct.name,
-                    price: currentProduct.price
-                }));
-            }, 10000);
+        function selectPaymentMethod(method) {
+            selectedMethod = method;
+            updatePaymentUI();
         }
 
-        function saveOrder(product) {
+        function updatePaymentUI() {
+            const toggleSlider = document.getElementById('toggle-slider');
+            const options = document.querySelectorAll('.toggle-option');
+            const payPrice = document.getElementById('pay-price');
+            const btn = document.getElementById('payBtn');
+            const input = document.getElementById('nickname-input');
+
+            if (selectedMethod === 'rub') {
+                toggleSlider.classList.remove('coins');
+                options[0].classList.add('active');
+                options[1].classList.remove('active');
+                payPrice.textContent = currentProduct.price + ' ₽';
+                payPrice.style.color = 'var(--purple)';
+                btn.textContent = 'Оплатить ' + currentProduct.price + ' ₽';
+                btn.style.background = 'linear-gradient(135deg, var(--purple), var(--purple2))';
+                btn.style.color = '#fff';
+            } else {
+                toggleSlider.classList.add('coins');
+                options[1].classList.add('active');
+                options[0].classList.remove('active');
+                payPrice.textContent = currentProduct.priceCoins + ' W-Coins';
+                payPrice.style.color = 'var(--gold)';
+                btn.textContent = 'Оплатить ' + currentProduct.priceCoins + ' W-Coins';
+                btn.style.background = 'linear-gradient(135deg, #fbbf24, #d97706)';
+                btn.style.color = '#000';
+            }
+
+            const hasNickname = input.value.trim().length > 0;
+            let hasEnoughCoins = true;
+
+            if (selectedMethod === 'coins') {
+                hasEnoughCoins = userBalance >= currentProduct.priceCoins;
+            }
+
+            if (hasNickname && hasEnoughCoins) {
+                btn.disabled = false;
+                document.getElementById('status').textContent = '';
+                document.getElementById('status').className = 'status';
+            } else {
+                btn.disabled = true;
+                if (!hasNickname) {
+                    document.getElementById('status').textContent = 'Введите ник для продолжения';
+                    document.getElementById('status').className = 'status loading';
+                } else if (!hasEnoughCoins) {
+                    document.getElementById('status').textContent = '❌ Недостаточно W-Coins!';
+                    document.getElementById('status').className = 'status error';
+                }
+            }
+        }
+
+        function validateNickname() {
+            updatePaymentUI();
+        }
+
+        function startPay() {
+            const nickname = document.getElementById('nickname-input').value.trim();
+            const status = document.getElementById('status');
+            const btn = document.getElementById('payBtn');
+
+            if (!nickname) {
+                status.textContent = '❌ Введите ник!';
+                status.className = 'status error';
+                return;
+            }
+
+            if (selectedMethod === 'coins' && userBalance < currentProduct.priceCoins) {
+                status.textContent = '❌ Недостаточно W-Coins!';
+                status.className = 'status error';
+                return;
+            }
+
+            btn.disabled = true;
+            status.className = 'status loading';
+            status.textContent = '⏳ Обработка...';
+
+            setTimeout(() => {
+                if (selectedMethod === 'rub') {
+                    userBalance += currentProduct.bonusCoins;
+                    updateBalanceUI();
+                    status.textContent = `✅ Оплачено! Начислено ${currentProduct.bonusCoins} W-Coins`;
+                    saveOrder(currentProduct, 'rub', nickname);
+                    tg.sendData(JSON.stringify({
+                        action: 'paid_rub',
+                        product: currentProduct.name,
+                        price: currentProduct.price,
+                        nickname: nickname
+                    }));
+                } else {
+                    userBalance -= currentProduct.priceCoins;
+                    updateBalanceUI();
+                    status.textContent = '✅ Оплачено бонусами!';
+                    saveOrder(currentProduct, 'coins', nickname);
+                    tg.sendData(JSON.stringify({
+                        action: 'paid_coins',
+                        product: currentProduct.name,
+                        price_coins: currentProduct.priceCoins,
+                        nickname: nickname
+                    }));
+                }
+                
+                status.className = 'status success';
+                btn.textContent = 'Оплачено';
+            }, 2000);
+        }
+
+        function saveOrder(product, method, nickname) {
             const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const priceStr = method === 'rub' 
+                ? `${product.price} ₽` 
+                : `${product.priceCoins} W-Coins`;
+
             orders.unshift({
                 name: product.name,
-                price: product.price,
+                price: priceStr,
                 emoji: product.emoji,
-                date: new Date().toLocaleString('ru-RU')
+                date: new Date().toLocaleString('ru-RU'),
+                nickname: nickname
             });
             localStorage.setItem('orders', JSON.stringify(orders));
         }
@@ -502,9 +995,9 @@
                 <div class="order-item">
                     <div>
                         <div class="order-name">${o.emoji} ${o.name}</div>
-                        <div class="order-date">${o.date}</div>
+                        <div class="order-date">${o.date} • Ник: ${o.nickname || 'Не указан'}</div>
                     </div>
-                    <div class="order-price">${o.price} ₽</div>
+                    <div class="order-price">${o.price}</div>
                 </div>
             `).join('');
         }
@@ -513,17 +1006,18 @@
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById(name).classList.add('active');
 
-            // Навигация
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             if (name === 'catalog' || name === 'product' || name === 'payment') {
                 document.querySelectorAll('.nav-item')[0].classList.add('active');
-            } else {
+            } else if (name === 'itemCatalog') {
                 document.querySelectorAll('.nav-item')[1].classList.add('active');
+            } else {
+                document.querySelectorAll('.nav-item')[2].classList.add('active');
                 renderOrders();
+                updateBalanceUI();
             }
         }
 
-        // Лёгкий снег: 34 частицы, без сторонних библиотек
         function createSnow() {
             const layer = document.getElementById('snow');
             if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -544,7 +1038,10 @@
 
         // Запуск
         createSnow();
+        initTelegramProfile(); // Инициализация профиля Telegram
         renderProducts();
+        renderItemProducts();
+        updateBalanceUI();
     </script>
 </body>
 </html>
