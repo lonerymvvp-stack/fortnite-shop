@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fortnite Shop</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg: #0b0812;
+            --card: #16101f;
+            --purple: #a855f7;
+            --purple2: #7e22ce;
+            --text: #f3e8ff;
+            --text2: #c4b5fd;
+            --success: #4ade80;
+            --border: #2e1065;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        
+        body {
+            background:
+                radial-gradient(ellipse at 15% 0%, rgba(126, 34, 206, .22), transparent 42%),
+                radial-gradient(ellipse at 90% 30%, rgba(37, 99, 235, .12), transparent 38%),
+                var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: 80px;
+            overflow-x: hidden;
+        }
+
+        /* Декоративный снег: слой не перехватывает нажатия */
+        #snow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 50;
+        }
+        .snowflake {
+            position: absolute;
+            top: -18px;
+            left: var(--x);
+            color: rgba(255,255,255,.9);
+            font-size: var(--size);
+            opacity: var(--opacity);
+            filter: drop-shadow(0 0 5px rgba(190,220,255,.45));
+            animation: snowfall var(--duration) linear var(--delay) infinite;
+            will-change: transform;
+        }
+        @keyframes snowfall {
+            0% { transform: translate3d(0,-5vh,0) rotate(0deg); }
+            100% { transform: translate3d(var(--drift),110vh,0) rotate(320deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .snowflake { animation-duration: 28s !important; }
+            .product { transition: none; }
+        }
+
+        /* Header */
+        .header {
+            padding: 16px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            background: rgba(11, 8, 18, .88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 10;
+            border-bottom: 1px solid rgba(168,85,247,.25);
+        }
+        .header h1 {
+            font-size: 20px;
+            background: linear-gradient(90deg, #c084fc, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            padding: 12px 16px;
+            overflow-x: auto;
+        }
+        .tab {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text2);
+            font-size: 14px;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .tab.active {
+            background: var(--purple);
+            color: white;
+            border-color: var(--purple);
+        }
+
+        /* Products grid */
+        .products {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 0 16px 20px;
+        }
+
+        .product {
+            background: var(--card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .product:active { transform: scale(0.97); }
+
+        .product-img {
+            height: 132px;
+            position: relative;
+            background: linear-gradient(135deg, #172554, #4c1d95 58%, #7e22ce);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .product-img::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 55%, rgba(8,5,16,.25));
+            pointer-events: none;
+        }
+        .product-img img {
+            width: 88%;
+            height: 88%;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,.35));
+            position: relative;
+            z-index: 1;
+        }
+        .product-img .fallback-emoji {
+            font-size: 48px;
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,.35));
+        }
+        .product[data-category="crew"] .product-img {
+            background: linear-gradient(135deg, #18213c, #5b21b6 55%, #c084fc);
+        }
+        .product[data-category="pass"] .product-img {
+            background: linear-gradient(135deg, #111827, #1d4ed8 55%, #7c3aed);
+        }
+
+        .product-info {
+            padding: 12px;
+        }
+        .product-name {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            height: 34px;
+            overflow: hidden;
+        }
+        .product-price {
+            color: var(--purple);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        /* Screens */
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        /* Product page */
+        .product-page {
+            padding: 16px;
+        }
+        .big-img {
+            height: 220px;
+            background: linear-gradient(135deg, #1e1b4b, #4c1d95);
+            border: 1px solid rgba(192,132,252,.28);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .big-img img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 16px rgba(0,0,0,.4));
+        }
+        .big-img .fallback-emoji { font-size: 76px; }
+        .product-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .product-price-big {
+            font-size: 26px;
+            color: var(--purple);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .desc {
+            color: var(--text2);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--purple), var(--purple2));
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn:disabled {
+            opacity: 0.6;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text2);
+            margin-top: 12px;
+        }
+
+        /* Payment */
+        .payment-box {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+        .status {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: 600;
+            min-height: 28px;
+        }
+        .status.loading { color: var(--text2); }
+        .status.success { color: var(--success); font-size: 20px; }
+
+        /* Profile */
+        .profile {
+            padding: 16px;
+        }
+        .profile-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .order-item {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .order-name { font-size: 14px; font-weight: 600; }
+        .order-price { color: var(--purple); font-weight: 700; }
+        .order-date { font-size: 12px; color: var(--text2); margin-top: 4px; }
+        .empty { text-align: center; color: var(--text2); padding: 40px 0; }
+
+        /* Bottom nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 100;
+        }
+        .nav-item {
+            text-align: center;
+            color: var(--text2);
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .nav-item.active { color: var(--purple); }
+        .nav-item span { font-size: 22px; display: block; margin-bottom: 2px; }
+    </style>
+</head>
+<body>
+    <div id="snow" aria-hidden="true"></div>
+    <!-- Каталог -->
+    <div id="catalog" class="screen active">
+        <div class="header">
+            <h1>Fortnite Shop</h1>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="filterProducts('all', this)">Все</div>
+            <div class="tab" onclick="filterProducts('vbucks', this)">V-Bucks</div>
+            <div class="tab" onclick="filterProducts('crew', this)">Отряд Crew</div>
+            <div class="tab" onclick="filterProducts('pass', this)">Пропуск</div>
+        </div>
+
+        <div class="products" id="products"></div>
+    </div>
+
+    <!-- Страница товара -->
+    <div id="product" class="screen">
+        <div class="product-page">
+            <div class="big-img" id="p-emoji">💎</div>
+            <div class="product-title" id="p-name">Название</div>
+            <div class="product-price-big" id="p-price">0 ₽</div>
+            <div class="desc" id="p-desc"></div>
+            <button class="btn" onclick="goToPayment()">Купить</button>
+            <button class="btn btn-outline" onclick="showScreen('catalog')">← Назад</button>
+        </div>
+    </div>
+
+    <!-- Оплата -->
+    <div id="payment" class="screen">
+        <div class="product-page">
+            <div class="payment-box">
+                <div style="font-size: 48px; margin-bottom: 12px;" id="pay-emoji">💎</div>
+                <div style="font-size: 18px; font-weight: 700;" id="pay-name">Товар</div>
+                <div style="font-size: 24px; color: var(--purple); font-weight: 800; margin-top: 8px;" id="pay-price">0 ₽</div>
+            </div>
+
+            <button class="btn" id="payBtn" onclick="startPay()">Оплатить</button>
+            <div class="status" id="status"></div>
+            <button class="btn btn-outline" onclick="showScreen('product')">← Назад</button>
+        </div>
+    </div>
+
+    <!-- Профиль -->
+    <div id="profile" class="screen">
+        <div class="header">
+            <h1>Профиль</h1>
+        </div>
+        <div class="profile">
+            <div class="profile-card">
+                <div style="font-size: 40px; margin-bottom: 8px;">👤</div>
+                <div style="font-weight: 600;">Мои покупки</div>
+            </div>
+            <div id="orders"></div>
+        </div>
+    </div>
+
+    <!-- Нижнее меню -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="showScreen('catalog')">
+            <span>🏠</span>
+            Магазин
+        </div>
+        <div class="nav-item" onclick="showScreen('profile')">
+            <span>👤</span>
+            Профиль
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+        tg.setHeaderColor('#0b0812');
+        tg.setBackgroundColor('#0b0812');
+
+        const products = [
+            // V-Bucks
+            { id: 1, category: 'vbucks', name: '1 000 V-Bucks', price: 649, emoji: '💎', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Пакет 1000 V-Bucks для Fortnite. Подходит для всех платформ.' },
+            { id: 2, category: 'vbucks', name: '2 800 V-Bucks', price: 1599, emoji: '💎', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Пакет 2800 V-Bucks для Fortnite. Выгоднее обычного.' },
+            { id: 3, category: 'vbucks', name: '5 000 V-Bucks', price: 2599, emoji: '💎', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Пакет 5000 V-Bucks. Один из самых популярных.' },
+            { id: 4, category: 'vbucks', name: '13 500 V-Bucks', price: 6199, emoji: '💎', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Большой пакет 13500 V-Bucks со скидкой.' },
+            
+            // Crew
+            { id: 5, category: 'crew', name: 'Fortnite Crew (1 месяц)', price: 899, emoji: '🛡️', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmx8250vn018t06n75yc9p8a8', desc: 'Подписка Fortnite Crew на 1 месяц. Включает Battle Pass, V-Bucks и эксклюзивные награды.' },
+            { id: 6, category: 'crew', name: 'Fortnite Crew (Турция)', price: 449, emoji: '🛡️', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmx8250vn018t06n75yc9p8a8', desc: 'Fortnite Crew через турецкий регион. Дешевле.' },
+
+            // Battle Pass
+            { id: 7, category: 'pass', name: 'Боевой пропуск', price: 1099, emoji: '🎫', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/output=format:webp/cmx82gr1b054n08o4pn9m31im', desc: 'Текущий боевой пропуск Fortnite. Открывает все награды сезона.' },
+            { id: 8, category: 'pass', name: 'Боевой пропуск + 25 уровней', price: 1899, emoji: '🎫', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/output=format:webp/cmx82gr1b054n08o4pn9m31im', desc: 'Боевой пропуск сразу с 25 уровнями.' },
+        ];
+
+        let currentProduct = null;
+        let currentFilter = 'all';
+
+        function filterProducts(cat, tab) {
+            currentFilter = cat;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            if (tab) tab.classList.add('active');
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const list = currentFilter === 'all' 
+                ? products 
+                : products.filter(p => p.category === currentFilter);
+
+            document.getElementById('products').innerHTML = list.map(p => `
+                <div class="product" data-category="${p.category}" onclick="openProduct(${p.id})">
+                    <div class="product-img">
+                        ${p.image
+                            ? `<img src="${p.image}" alt="" loading="lazy" onerror="this.remove(); this.parentElement.insertAdjacentHTML('beforeend','<span class=\\'fallback-emoji\\'>${p.emoji}</span>')">`
+                            : `<span class="fallback-emoji">${p.emoji}</span>`}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${p.name}</div>
+                        <div class="product-price">${p.price} ₽</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openProduct(id) {
+            currentProduct = products.find(p => p.id === id);
+            const detailImage = document.getElementById('p-emoji');
+            detailImage.innerHTML = currentProduct.image
+                ? `<img src="${currentProduct.image}" alt="${currentProduct.name}" onerror="this.remove(); this.parentElement.innerHTML='<span class=\\'fallback-emoji\\'>${currentProduct.emoji}</span>'">`
+                : `<span class="fallback-emoji">${currentProduct.emoji}</span>`;
+            document.getElementById('p-name').textContent = currentProduct.name;
+            document.getElementById('p-price').textContent = currentProduct.price + ' ₽';
+            document.getElementById('p-desc').textContent = currentProduct.desc;
+            showScreen('product');
+        }
+
+        function goToPayment() {
+            const payImage = document.getElementById('pay-emoji');
+            payImage.innerHTML = currentProduct.image
+                ? `<img src="${currentProduct.image}" alt="" style="width:100px;height:80px;object-fit:contain" onerror="this.remove(); this.parentElement.textContent='${currentProduct.emoji}'">`
+                : currentProduct.emoji;
+            document.getElementById('pay-name').textContent = currentProduct.name;
+            document.getElementById('pay-price').textContent = currentProduct.price + ' ₽';
+            document.getElementById('status').textContent = '';
+            document.getElementById('status').className = 'status';
+            document.getElementById('payBtn').disabled = false;
+            document.getElementById('payBtn').textContent = 'Оплатить';
+            showScreen('payment');
+        }
+
+        function startPay() {
+            const btn = document.getElementById('payBtn');
+            const status = document.getElementById('status');
+
+            btn.disabled = true;
+            btn.textContent = 'Обработка...';
+            status.textContent = '⏳ Ожидание подтверждения оплаты...';
+            status.className = 'status loading';
+
+            setTimeout(() => {
+                status.textContent = '✅ Оплачено!';
+                status.className = 'status success';
+                btn.textContent = 'Оплачено';
+
+                // Сохраняем покупку
+                saveOrder(currentProduct);
+
+                // Можно отправить данные боту
+                tg.sendData(JSON.stringify({
+                    action: 'paid',
+                    product: currentProduct.name,
+                    price: currentProduct.price
+                }));
+            }, 10000);
+        }
+
+        function saveOrder(product) {
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            orders.unshift({
+                name: product.name,
+                price: product.price,
+                emoji: product.emoji,
+                date: new Date().toLocaleString('ru-RU')
+            });
+            localStorage.setItem('orders', JSON.stringify(orders));
+        }
+
+        function renderOrders() {
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const container = document.getElementById('orders');
+
+            if (orders.length === 0) {
+                container.innerHTML = '<div class="empty">Покупок пока нет</div>';
+                return;
+            }
+
+            container.innerHTML = orders.map(o => `
+                <div class="order-item">
+                    <div>
+                        <div class="order-name">${o.emoji} ${o.name}</div>
+                        <div class="order-date">${o.date}</div>
+                    </div>
+                    <div class="order-price">${o.price} ₽</div>
+                </div>
+            `).join('');
+        }
+
+        function showScreen(name) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(name).classList.add('active');
+
+            // Навигация
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            if (name === 'catalog' || name === 'product' || name === 'payment') {
+                document.querySelectorAll('.nav-item')[0].classList.add('active');
+            } else {
+                document.querySelectorAll('.nav-item')[1].classList.add('active');
+                renderOrders();
+            }
+        }
+
+        // Лёгкий снег: 34 частицы, без сторонних библиотек
+        function createSnow() {
+            const layer = document.getElementById('snow');
+            if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const count = window.innerWidth < 480 ? 26 : 38;
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                flake.textContent = Math.random() > 0.55 ? '❄' : '·';
+                flake.style.setProperty('--x', Math.random() * 100 + 'vw');
+                flake.style.setProperty('--size', (7 + Math.random() * 12) + 'px');
+                flake.style.setProperty('--opacity', (0.25 + Math.random() * 0.65).toFixed(2));
+                flake.style.setProperty('--duration', (9 + Math.random() * 14) + 's');
+                flake.style.setProperty('--delay', (-Math.random() * 20) + 's');
+                flake.style.setProperty('--drift', (-45 + Math.random() * 90) + 'px');
+                layer.appendChild(flake);
+            }
+        }
+
+        // Запуск
+        createSnow();
+        renderProducts();
+    </script>
+</body>
+</html>
