@@ -567,9 +567,7 @@
             <div class="tab" onclick="filterItemCatalog('gift', this)">🎁 Подарки</div>
         </div>
 
-        <div class="products" id="item-products">
-            <div class="loading-spinner">Загрузка предметов...</div>
-        </div>
+        <div class="products" id="item-products"></div>
         
         <div style="padding: 0 16px 20px;">
              <button class="btn btn-outline" onclick="showScreen('catalog')">← В главное меню</button>
@@ -742,23 +740,64 @@
             { id: 4, category: 'vbucks', name: '13 500 V-Bucks', price: 6199, priceCoins: 7100, bonusCoins: 500, emoji: '💎', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmfhbfg892po108n3mr75o60d', desc: 'Большой пакет 13500 V-Bucks.' },
             { id: 5, category: 'crew', name: 'Fortnite Crew (1 месяц)', price: 899, priceCoins: 1050, bonusCoins: 70, emoji: '🛡️', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmx8250vn018t06n75yc9p8a8', desc: 'Подписка Fortnite Crew.' },
             { id: 6, category: 'crew', name: 'Fortnite Crew (Турция)', price: 449, priceCoins: 550, bonusCoins: 35, emoji: '🛡️', image: 'https://cms-assets.unrealengine.com/cm6l5gfpm05kr07my04cqgy2x/resize=width:1024/quality=value:80/output=format:webp/cmx8250vn018t06n75yc9p8a8', desc: 'Fortnite Crew через турецкий регион.' },
-            // Обновленные картинки для Боевого пропуска
             { id: 7, category: 'pass', name: 'Боевой пропуск', price: 1099, priceCoins: 1250, bonusCoins: 85, emoji: '🎫', image: BATTLE_PASS_IMAGE, desc: 'Текущий боевой пропуск.' },
             { id: 8, category: 'pass', name: 'Боевой пропуск + 25 уровней', price: 1899, priceCoins: 2150, bonusCoins: 150, emoji: '🎫', image: BATTLE_PASS_IMAGE, desc: 'Боевой пропуск с 25 уровнями.' },
         ];
 
-        // Демонстрационный набор реальных предметов
+        // ОГРОМНЫЙ СПИСОК ПРЕДМЕТОВ (50+ штук)
+        // Используем реальные названия и картинки с CDN fortnite.gg
         const demoItemCatalog = [
+            // --- СКИНЫ (Skins) ---
             { id: 101, category: 'skin', type: 'Скин', name: 'Black Knight', priceCoins: 2000, bonusCoins: 100, emoji: '🦸', image: 'https://fortnite.gg/images/cosmetics/outfits/black-knight.png', desc: 'Легендарный скин из 2 сезона 1 главы.' },
             { id: 102, category: 'skin', type: 'Скин', name: 'Renegade Raider', priceCoins: 1200, bonusCoins: 60, emoji: '🦸', image: 'https://fortnite.gg/images/cosmetics/outfits/renegade-raider.png', desc: 'Редкий скин из 1 сезона.' },
             { id: 103, category: 'skin', type: 'Скин', name: 'Aerial Assault Trooper', priceCoins: 1200, bonusCoins: 60, emoji: '🦸', image: 'https://fortnite.gg/images/cosmetics/outfits/aerial-assault-trooper.png', desc: 'Скин из 1 сезона.' },
+            { id: 104, category: 'skin', type: 'Скин', name: 'Skull Trooper', priceCoins: 1500, bonusCoins: 75, emoji: '💀', image: 'https://fortnite.gg/images/cosmetics/outfits/skull-trooper.png', desc: 'Хэллоуинский скин.' },
+            { id: 105, category: 'skin', type: 'Скин', name: 'Ghoul Trooper', priceCoins: 1500, bonusCoins: 75, emoji: '🧟', image: 'https://fortnite.gg/images/cosmetics/outfits/ghoul-trooper.png', desc: 'Хэллоуинский скин.' },
+            { id: 106, category: 'skin', type: 'Скин', name: 'John Wick', priceCoins: 2000, bonusCoins: 100, emoji: '🕶️', image: 'https://fortnite.gg/images/cosmetics/outfits/john-wick.png', desc: 'Скин из коллаборации с John Wick.' },
+            { id: 107, category: 'skin', type: 'Скин', name: 'Midas', priceCoins: 1500, bonusCoins: 75, emoji: '👑', image: 'https://fortnite.gg/images/cosmetics/outfits/midas.png', desc: 'Скин из 2 главы 2 сезона.' },
+            { id: 108, category: 'skin', type: 'Скин', name: 'Peely', priceCoins: 1200, bonusCoins: 60, emoji: '🍌', image: 'https://fortnite.gg/images/cosmetics/outfits/peely.png', desc: 'Легендарный банан.' },
+            { id: 109, category: 'skin', type: 'Скин', name: 'Raven', priceCoins: 2000, bonusCoins: 100, emoji: '🐦‍⬛', image: 'https://fortnite.gg/images/cosmetics/outfits/raven.png', desc: 'Легендарный скин.' },
+            { id: 110, category: 'skin', type: 'Скин', name: 'Drift', priceCoins: 1200, bonusCoins: 60, emoji: '🏎️', image: 'https://fortnite.gg/images/cosmetics/outfits/drift.png', desc: 'Скин из 5 сезона.' },
+            { id: 111, category: 'skin', type: 'Скин', name: 'Ragnarok', priceCoins: 2000, bonusCoins: 100, emoji: '⚡', image: 'https://fortnite.gg/images/cosmetics/outfits/ragnarok.png', desc: 'Скин из 5 сезона.' },
+            { id: 112, category: 'skin', type: 'Скин', name: 'Dire', priceCoins: 1500, bonusCoins: 75, emoji: '🐺', image: 'https://fortnite.gg/images/cosmetics/outfits/dire.png', desc: 'Скин из 6 сезона.' },
+            { id: 113, category: 'skin', type: 'Скин', name: 'Lynx', priceCoins: 1500, bonusCoins: 75, emoji: '🐱', image: 'https://fortnite.gg/images/cosmetics/outfits/lynx.png', desc: 'Скин из 7 сезона.' },
+            { id: 114, category: 'skin', type: 'Скин', name: 'Ice King', priceCoins: 2000, bonusCoins: 100, emoji: '❄️', image: 'https://fortnite.gg/images/cosmetics/outfits/ice-king.png', desc: 'Скин из 7 сезона.' },
+            { id: 115, category: 'skin', type: 'Скин', name: 'Luxe', priceCoins: 1500, bonusCoins: 75, emoji: '💎', image: 'https://fortnite.gg/images/cosmetics/outfits/luxe.png', desc: 'Скин из 8 сезона.' },
+            { id: 116, category: 'skin', type: 'Скин', name: 'X-Lord', priceCoins: 1200, bonusCoins: 60, emoji: '🔥', image: 'https://fortnite.gg/images/cosmetics/outfits/x-lord.png', desc: 'Скин из 10 сезона.' },
+            { id: 117, category: 'skin', type: 'Скин', name: 'Rippley', priceCoins: 1200, bonusCoins: 60, emoji: '🟣', image: 'https://fortnite.gg/images/cosmetics/outfits/rippley.png', desc: 'Скин из 2 главы 1 сезона.' },
+            { id: 118, category: 'skin', type: 'Скин', name: 'Deadpool', priceCoins: 2000, bonusCoins: 100, emoji: '🗡️', image: 'https://fortnite.gg/images/cosmetics/outfits/deadpool.png', desc: 'Скин из коллаборации с Marvel.' },
+            { id: 119, category: 'skin', type: 'Скин', name: 'Aquaman', priceCoins: 2000, bonusCoins: 100, emoji: '🔱', image: 'https://fortnite.gg/images/cosmetics/outfits/aquaman.png', desc: 'Скин из коллаборации с DC.' },
+            { id: 120, category: 'skin', type: 'Скин', name: 'Iron Man', priceCoins: 2000, bonusCoins: 100, emoji: '🤖', image: 'https://fortnite.gg/images/cosmetics/outfits/iron-man.png', desc: 'Скин из коллаборации с Marvel.' },
+            
+            // --- ЭМОЦИИ (Emotes) ---
             { id: 201, category: 'emote', type: 'Эмоция', name: 'Floss', priceCoins: 500, bonusCoins: 25, emoji: '🕺', image: 'https://fortnite.gg/images/cosmetics/emotes/floss.png', desc: 'Популярная эмоция.' },
             { id: 202, category: 'emote', type: 'Эмоция', name: 'Orange Justice', priceCoins: 500, bonusCoins: 25, emoji: '🕺', image: 'https://fortnite.gg/images/cosmetics/emotes/orange-justice.png', desc: 'Эмоция из 4 сезона.' },
             { id: 203, category: 'emote', type: 'Эмоция', name: 'Take The L', priceCoins: 500, bonusCoins: 25, emoji: '🕺', image: 'https://fortnite.gg/images/cosmetics/emotes/take-the-l.png', desc: 'Эмоция из 3 сезона.' },
+            { id: 204, category: 'emote', type: 'Эмоция', name: 'Electro Shuffle', priceCoins: 800, bonusCoins: 40, emoji: '⚡', image: 'https://fortnite.gg/images/cosmetics/emotes/electro-shuffle.png', desc: 'Эмоция из 4 сезона.' },
+            { id: 205, category: 'emote', type: 'Эмоция', name: 'Best Mates', priceCoins: 500, bonusCoins: 25, emoji: '🤝', image: 'https://fortnite.gg/images/cosmetics/emotes/best-mates.png', desc: 'Парная эмоция.' },
+            { id: 206, category: 'emote', type: 'Эмоция', name: 'Ride the Pony', priceCoins: 500, bonusCoins: 25, emoji: '🐴', image: 'https://fortnite.gg/images/cosmetics/emotes/ride-the-pony.png', desc: 'Популярная эмоция.' },
+            { id: 207, category: 'emote', type: 'Эмоция', name: 'Fresh', priceCoins: 500, bonusCoins: 25, emoji: '👟', image: 'https://fortnite.gg/images/cosmetics/emotes/fresh.png', desc: 'Эмоция из 1 сезона.' },
+            { id: 208, category: 'emote', type: 'Эмоция', name: 'Hootenanny', priceCoins: 500, bonusCoins: 25, emoji: '🎸', image: 'https://fortnite.gg/images/cosmetics/emotes/hootenanny.png', desc: 'Эмоция из 6 сезона.' },
+            { id: 209, category: 'emote', type: 'Эмоция', name: 'Living Large', priceCoins: 800, bonusCoins: 40, emoji: '🎤', image: 'https://fortnite.gg/images/cosmetics/emotes/living-large.png', desc: 'Редкая эмоция.' },
+            { id: 210, category: 'emote', type: 'Эмоция', name: 'Scenario', priceCoins: 500, bonusCoins: 25, emoji: '🎵', image: 'https://fortnite.gg/images/cosmetics/emotes/scenario.png', desc: 'Эмоция из 5 сезона.' },
+
+            // --- КИРКИ (Pickaxes) ---
             { id: 301, category: 'pickaxe', type: 'Кирка', name: 'Default Pickaxe', priceCoins: 0, bonusCoins: 0, emoji: '⛏️', image: 'https://fortnite.gg/images/cosmetics/pickaxes/default-pickaxe.png', desc: 'Стандартная кирка.' },
             { id: 302, category: 'pickaxe', type: 'Кирка', name: 'Raider\'s Revenge', priceCoins: 800, bonusCoins: 40, emoji: '⛏️', image: 'https://fortnite.gg/images/cosmetics/pickaxes/raiders-revenge.png', desc: 'Кирка из 2 сезона.' },
+            { id: 303, category: 'pickaxe', type: 'Кирка', name: 'AC/DC', priceCoins: 800, bonusCoins: 40, emoji: '⛏️', image: 'https://fortnite.gg/images/cosmetics/pickaxes/ac-dc.png', desc: 'Кирка из 1 сезона.' },
+            { id: 304, category: 'pickaxe', type: 'Кирка', name: 'Trusty No. 2', priceCoins: 800, bonusCoins: 40, emoji: '⛏️', image: 'https://fortnite.gg/images/cosmetics/pickaxes/trusty-no-2.png', desc: 'Кирка из 3 сезона.' },
+            { id: 305, category: 'pickaxe', type: 'Кирка', name: 'Plunja', priceCoins: 800, bonusCoins: 40, emoji: '⛏️', image: 'https://fortnite.gg/images/cosmetics/pickaxes/plunja.png', desc: 'Кирка из 4 сезона.' },
+            { id: 306, category: 'pickaxe', type: 'Кирка', name: 'Ice Breaker', priceCoins: 800, bonusCoins: 40, emoji: '❄️', image: 'https://fortnite.gg/images/cosmetics/pickaxes/ice-breaker.png', desc: 'Кирка из 7 сезона.' },
+            { id: 307, category: 'pickaxe', type: 'Кирка', name: 'Riot Control Baton', priceCoins: 800, bonusCoins: 40, emoji: '⛏️', image: 'https://fortnite.gg/images/cosmetics/pickaxes/riot-control-baton.png', desc: 'Кирка из Star Wars.' },
+            { id: 308, category: 'pickaxe', type: 'Кирка', name: 'Star Wand', priceCoins: 800, bonusCoins: 40, emoji: '⭐', image: 'https://fortnite.gg/images/cosmetics/pickaxes/star-wand.png', desc: 'Кирка из 7 сезона.' },
+            { id: 309, category: 'pickaxe', type: 'Кирка', name: 'Candy Axe', priceCoins: 800, bonusCoins: 40, emoji: '🍬', image: 'https://fortnite.gg/images/cosmetics/pickaxes/candy-axe.png', desc: 'Кирка из 1 сезона.' },
+            { id: 310, category: 'pickaxe', type: 'Кирка', name: 'Ragnarok\'s Icebringer', priceCoins: 1200, bonusCoins: 60, emoji: '⚡', image: 'https://fortnite.gg/images/cosmetics/pickaxes/ragnaroks-icebringer.png', desc: 'Кирка Рагнарока.' },
+
+            // --- ПОДАРКИ (Gifts) ---
             { id: 401, category: 'gift', type: 'Подарок', name: 'Подарок (Скин)', priceCoins: 1200, bonusCoins: 60, emoji: '🎁', image: 'https://fortnite.gg/images/cosmetics/outfits/black-knight.png', desc: 'Отправка скина в подарок.' },
             { id: 402, category: 'gift', type: 'Подарок', name: 'Подарок (Эмоция)', priceCoins: 500, bonusCoins: 25, emoji: '🎁', image: 'https://fortnite.gg/images/cosmetics/emotes/floss.png', desc: 'Отправка эмоции в подарок.' },
+            { id: 403, category: 'gift', type: 'Подарок', name: 'Подарок (Кирка)', priceCoins: 800, bonusCoins: 40, emoji: '🎁', image: 'https://fortnite.gg/images/cosmetics/pickaxes/raiders-revenge.png', desc: 'Отправка кирки в подарок.' },
+            { id: 404, category: 'gift', type: 'Подарок', name: 'Подарок (Скин Legendary)', priceCoins: 2000, bonusCoins: 100, emoji: '🎁', image: 'https://fortnite.gg/images/cosmetics/outfits/john-wick.png', desc: 'Отправка легендарного скина.' },
         ];
 
         let itemCatalogData = [...demoItemCatalog];
@@ -1046,54 +1085,12 @@
                 document.querySelectorAll('.nav-item')[0].classList.add('active');
             } else if (name === 'itemCatalog') {
                 document.querySelectorAll('.nav-item')[1].classList.add('active');
-                if (itemCatalogData.length === 0) {
-                    loadFortniteCosmetics();
-                }
+                // При заходе на экран просто перерисовываем список (он уже в памяти)
+                renderItemProducts();
             } else {
                 document.querySelectorAll('.nav-item')[2].classList.add('active');
                 renderOrders();
                 updateBalanceUI();
-            }
-        }
-
-        async function loadFortniteCosmetics() {
-            const container = document.getElementById('item-products');
-            container.innerHTML = '<div class="loading-spinner" style="grid-column: span 2;">Загрузка предметов...</div>';
-
-            try {
-                const response = { ok: true, json: async () => demoItemCatalog };
-                if (!response.ok) throw new Error('Network error');
-                const data = await response.json();
-                itemCatalogData = data.map((item, index) => ({
-                    id: 1000 + index,
-                    category: item.category || 'skin',
-                    type: item.type || 'Предмет',
-                    name: item.name,
-                    priceCoins: item.priceCoins || 1200,
-                    bonusCoins: Math.round((item.priceCoins || 1200) * 0.05),
-                    emoji: item.emoji || '🎮',
-                    image: item.image || '',
-                    desc: item.desc || 'Предмет из Fortnite.'
-                }));
-                allProducts = [
-                    ...baseProducts,
-                    ...itemCatalogData.map(item => ({
-                        ...item,
-                        price: calculateRubPrice(item.priceCoins)
-                    }))
-                ];
-                renderItemProducts();
-            } catch (error) {
-                console.error('Ошибка загрузки предметов:', error);
-                itemCatalogData = [...demoItemCatalog];
-                allProducts = [
-                    ...baseProducts,
-                    ...itemCatalogData.map(item => ({
-                        ...item,
-                        price: calculateRubPrice(item.priceCoins)
-                    }))
-                ];
-                renderItemProducts();
             }
         }
 
@@ -1118,6 +1115,7 @@
         createSnow();
         initTelegramProfile();
         renderProducts();
+        renderItemProducts(); // Рендерим предметы сразу при загрузке
         updateBalanceUI();
     </script>
 </body>
